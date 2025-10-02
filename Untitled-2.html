@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ataques Cibernéticos</title>
+  <style>
+    :root {
+      --azul-oscuro: #000000;
+      --azul-claro: #2a5298;
+      --fondo: #f4f6f9;
+      --blanco: #ffffff;
+      --gris: #779730;
+      --rosa: #ff6b81;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-claro));
+      color: #333;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--blanco);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .tabla-ciber {
+      width: 95%;
+      margin: auto;
+      border-collapse: collapse;
+      background: var(--blanco);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .tabla-ciber thead {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+    }
+
+    .tabla-ciber th,
+    .tabla-ciber td {
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 15px;
+      border-bottom: 1px solid var(--gris);
+    }
+
+    .tabla-ciber th {
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .tabla-ciber tr:hover {
+      background: var(--rosa);
+      color: var(--blanco);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .tabla-ciber img {
+      width: 90px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>Ataques de Ciberseguridad</h1>
+  <table class="tabla-ciber" id="tablaCiberseguridad">
+    <thead>
+      <tr>
+        <th>Ataque</th>
+        <th>Descripción</th>
+        <th>Impacto</th>
+        <th>Ejemplo</th>
+        <th>Imagen</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const ataques = [
+      {
+        "ataque": "Phishing",
+        "descripcion": "Engaña al usuario para robar credenciales mediante correos falsos.",
+        "impacto": "Robo de identidad, pérdida de datos.",
+        "ejemplo": "Correo falso de un banco solicitando datos.",
+        "imagen": "https://images.pexels.com/photos/5380597/pexels-photo-5380597.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Malware",
+        "descripcion": "Software malicioso diseñado para dañar o explotar sistemas.",
+        "impacto": "Pérdida de datos, control del sistema.",
+        "ejemplo": "Un troyano que se instala al abrir un archivo adjunto.",
+        "imagen": "https://images.pexels.com/photos/5380642/pexels-photo-5380642.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Ransomware",
+        "descripcion": "Bloquea el acceso a los archivos y pide rescate económico.",
+        "impacto": "Secuestro de datos.",
+        "ejemplo": "El ataque de WannaCry en 2017.",
+        "imagen": "https://images.pexels.com/photos/5380666/pexels-photo-5380666.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Denegación de servicio (DoS)",
+        "descripcion": "Sobrecarga un sistema para que deje de funcionar.",
+        "impacto": "Interrupción de servicios.",
+        "ejemplo": "Un sitio bancario inaccesible tras millones de solicitudes.",
+        "imagen": "https://images.pexels.com/photos/5380688/pexels-photo-5380688.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "DDoS",
+        "descripcion": "DoS proveniente de múltiples dispositivos comprometidos.",
+        "impacto": "Caída de servicios a gran escala.",
+        "ejemplo": "Ataque a Dyn en 2016 afectando Twitter y Netflix.",
+        "imagen": "https://images.pexels.com/photos/5380690/pexels-photo-5380690.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Inyección SQL",
+        "descripcion": "Inserta código SQL malicioso en formularios para acceder a bases de datos.",
+        "impacto": "Acceso no autorizado a datos.",
+        "ejemplo": "Un atacante obtiene contraseñas desde un formulario vulnerable.",
+        "imagen": "https://images.pexels.com/photos/5380701/pexels-photo-5380701.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Fuerza Bruta",
+        "descripcion": "Intento sistemático de adivinar contraseñas mediante prueba y error.",
+        "impacto": "Compromiso de cuentas.",
+        "ejemplo": "Usar un script para probar miles de combinaciones de contraseña.",
+        "imagen": "https://images.pexels.com/photos/5380712/pexels-photo-5380712.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Man-in-the-Middle",
+        "descripcion": "El atacante intercepta la comunicación entre dos partes.",
+        "impacto": "Intercepción de información privada.",
+        "ejemplo": "Capturar credenciales en una Wi-Fi pública.",
+        "imagen": "https://images.pexels.com/photos/5380723/pexels-photo-5380723.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Zero-Day",
+        "descripcion": "Explotar vulnerabilidades desconocidas antes de que se publique un parche.",
+        "impacto": "Compromiso total del sistema sin aviso.",
+        "ejemplo": "Malware que explota falla en Windows antes de parche.",
+        "imagen": "https://images.pexels.com/photos/5380734/pexels-photo-5380734.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Keylogging",
+        "descripcion": "Registra las pulsaciones del teclado sin que el usuario lo note.",
+        "impacto": "Robo de contraseñas e información confidencial.",
+        "ejemplo": "Un keylogger captura contraseñas escritas en el navegador.",
+        "imagen": "https://images.pexels.com/photos/5380745/pexels-photo-5380745.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Cross-Site Scripting (XSS)",
+        "descripcion": "Inserción de scripts maliciosos que se ejecutan en el navegador del usuario.",
+        "impacto": "Robo de cookies, secuestro de sesión.",
+        "ejemplo": "JavaScript inyectado en un foro para robar cookies.",
+        "imagen": "https://images.pexels.com/photos/5380756/pexels-photo-5380756.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      },
+      {
+        "ataque": "Ingeniería Social",
+        "descripcion": "Manipulación psicológica para que usuarios revelen información.",
+        "impacto": "Acceso o información comprometida.",
+        "ejemplo": "Un atacante se hace pasar por técnico para acceder a un servidor.",
+        "imagen": "https://images.pexels.com/photos/5380767/pexels-photo-5380767.jpeg?auto=compress&cs=tinysrgb&w=90&h=60&fit=crop"
+      }
+    ];
+
+    const cuerpoTabla = document.querySelector("#tablaCiberseguridad tbody");
+    ataques.forEach(ataque => {
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td>${ataque.ataque}</td>
+        <td>${ataque.descripcion}</td>
+        <td>${ataque.impacto}</td>
+        <td>${ataque.ejemplo}</td>
+        <td><img src="${ataque.imagen}" alt="${ataque.ataque}" onerror="this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wcAAwAB/3W7WQAAAABJRU5ErkJggg=='"></td>
+      `;
+      cuerpoTabla.appendChild(fila);
+    });
+  </script>
+</body>
+</html>
